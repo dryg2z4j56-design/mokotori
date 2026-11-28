@@ -880,7 +880,10 @@
           <p id="modal-eyebrow" class="font-sansJp text-[10px] tracking-[0.24em] text-taupe mb-3"></p>
           <h3 id="modal-title" class="font-mincho text-2xl sm:text-3xl leading-[1.45] tracking-[0.08em] text-sumi mb-6"></h3>
           <p id="modal-body" class="font-sansJp font-light text-sm leading-[2.15] text-sumi/80 mb-8 whitespace-pre-line"></p>
-          <div id="modal-meta" class="border-t border-sumi/15 pt-5 text-xs font-sansJp text-muted space-y-1.5"></div>
+          <div class="border-t border-sumi/15 pt-5 flex items-start gap-4">
+            <img id="modal-tool-img" src="assets/tool-roller.jpg" alt="" class="w-14 h-14 rounded-full object-cover ring-1 ring-sumi/10 shrink-0" />
+            <div id="modal-meta" class="text-xs font-sansJp text-muted space-y-1.5"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1093,6 +1096,7 @@
           eyebrow: '01 — 表面',
           title: 'ソファの座面',
           image: 'assets/sofa-dog.jpg',
+          tool: 'assets/tool-roller.jpg',
           body: '座面のような平らな面に乗った毛は、幅でまとめて取るのが早道です。\n\nセルフクリーニングローラーは往復どちらでも転がせ、取れた毛はローラーの内側にたまります。ふたを開けて捨てるだけで、粘着テープは使いません。',
           meta: ['使う道具：セルフクリーニングローラー（1番）', '主な場所：ソファ・寝具・カーペット', '手入れ：水洗いして乾かす']
         },
@@ -1100,6 +1104,7 @@
           eyebrow: '02 — 布目',
           title: 'ニットとブランケット',
           image: 'assets/hero-sofa-hair.jpg',
+          tool: 'assets/tool-brush.jpg',
           body: '布目に入り込んだ短い毛は、表面をなぞるだけでは取れません。\n\n両面シリコンブラシを布目に当ててかき出すと、繊維の間の毛が出てきます。ニットなど傷みやすい素材は、目立たない部分で試してからお使いください。',
           meta: ['使う道具：両面シリコンブラシ（2番）', '主な場所：衣類・クッション・ペットベッド', '注意：傷みやすい素材は目立たない部分で試す']
         },
@@ -1107,6 +1112,7 @@
           eyebrow: '03 — 奥',
           title: '車のシートと、すき間',
           image: 'assets/macro-hair.jpg',
+          tool: 'assets/tool-scraper.jpg',
           body: 'シートの縫い目やカーペットの奥、階段の角には、繊維に刺さったままの毛が残ります。\n\nステンレススクレーパーを押し当てて引くと、刃が繊維の間に入り、毛が出てきます。プラスチック製より薄く、縫い目に沿わせやすい形状です。',
           meta: ['使う道具：ステンレススクレーパー（3番）', '主な場所：車のシート・カーペット・階段の角', '手入れ：使用後は乾いた布で拭く']
         },
@@ -1114,6 +1120,7 @@
           eyebrow: '04 — 使い捨てない',
           title: '替えテープと、ゴミ',
           image: 'assets/trash-cores.jpg',
+          tool: null,
           body: '粘着テープ式のクリーナーは、テープが終わるたびに芯を捨て、替えを買い足します。月に0.5〜1本使うと、1年で6,000〜12,000円が替えテープ代になります。\n\n3点セットは水洗いして繰り返し使うため、替えテープは不要です。ゴミとして出るのは、取れた毛だけです。',
           meta: ['替えテープ：不要', '1年目の替えテープ代：0円（洗って使う）', '※ ローラーは摩耗します']
         }
@@ -1128,6 +1135,7 @@
       const modalEyebrow = document.getElementById('modal-eyebrow');
       const modalTitle = document.getElementById('modal-title');
       const modalBody = document.getElementById('modal-body');
+      const modalToolImg = document.getElementById('modal-tool-img');
       const modalMeta = document.getElementById('modal-meta');
 
       const openDetailModal = (data) => {
@@ -1135,6 +1143,12 @@
         modalTitle.textContent = data.title;
         modalBody.textContent = data.body;
         modalMeta.innerHTML = data.meta.map((line) => `<p>${line}</p>`).join('');
+        if (data.tool) {
+          modalToolImg.src = data.tool;
+          modalToolImg.classList.remove('hidden');
+        } else {
+          modalToolImg.classList.add('hidden');
+        }
         modalImgWrap.classList.remove('hidden');
         modalTextWrap.classList.remove('md:col-span-12');
         modalTextWrap.classList.add('md:col-span-6');
